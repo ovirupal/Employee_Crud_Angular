@@ -1,0 +1,120 @@
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+
+        <h2 class="text-center mb-4 text-primary">
+            Employee management System
+        </h2>
+
+        <!-- Search -->
+        <div class="row mb-3">
+            <div class="col-md-4 ms-auto">
+                <input type="text" class="form-control" placeholder="search employee" (keyup)="onSearch($event)">
+            </div>
+        </div>
+
+        <!-- Form -->
+
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label>Name</label>
+
+                    <input type="text" class="form-control" formControlName="name">
+
+                    <small class="text-danger"
+                        *ngIf="employeeForm.get('name')?.touched && employeeForm.get('name')?.invalid">
+                        Name is required
+                    </small>
+                </div>
+
+                <div class="col-md-6">
+                    <label>Email</label>
+                    <input type="email" class="form-control" formControlName="email">
+
+                    <small class="text-danger"
+                        *ngIf="employeeForm.get('email')?.touched && employeeForm.get('email')?.invalid">
+                        Email is required
+
+                    </small>
+
+                </div>
+                <div class="col-md-6">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" formControlName="phone">
+
+                    <small class="text-danger"
+                        *ngIf="employeeForm.get('phone')?.touched && employeeForm.get('phone')?.invalid">
+                        Phone is required
+                    </small>
+
+                </div>
+                <div class="col-md-6">
+                    <label>Comapany</label>
+
+                    <input type="text" class="form-control" formControlName="company">
+
+                    <small class="text-danger" *ngIf="employeeForm.get('company')?.touched &&
+                employeeForm.get('comapany')?.invalid">
+                        Company is required
+                    </small>
+
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn btn-primary px-4">
+                        {{ selectedId ==0 ? 'Save Employee' : 'Update Employee' }}
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </form>
+
+
+    </div>
+
+    <div class="card shadow-lg mt-5 p-3">
+        <table class="table table-bordered table-hover text-center align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th> ID</th>
+                    <th> Name</th>
+                    <th> Email </th>
+                    <th> Phone</th>
+                    <th> Company</th>
+                    <th> Action </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let emp of paginatedData">
+                    <td> {{emp.id }}</td>
+                    <td> {{emp.name }}</td>
+                    <td> {{emp.email }}</td>
+                    <td> {{emp.phone }}</td>
+                    <td> {{emp.company?.name || emp.company }}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-2" (click)="onEdit(emp)"> Edit</button>
+                        <button class="btn btn-danger btn-sm" (click)="onDelete(emp.id)"> Delete</button>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <!-- pagination -->
+
+        <div class="d-flex justify-content-center align-items-center gap-3 mt-3">
+            <button class="btn btn-secondary" (click)="previousPage()">
+                Previous
+            </button>
+            <span>
+                Page {{currentPage}} of {{totalPages () }}
+            </span>
+            <button class="btn btn-secondary" (click)="nextPage()"> Next</button>
+        </div>
+    </div>
+</div>

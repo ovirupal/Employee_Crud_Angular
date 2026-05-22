@@ -1,0 +1,12 @@
+.card {
+  border-radius: 12px;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+button {
+  min-width: 90px;
+}

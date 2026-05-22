@@ -1,0 +1,88 @@
+<div class="container">
+    <div class="card m-4 g-4 p-4 shadow-lg">
+
+        <h3 class="text-center text-danger"> Comments Master</h3>
+        <div class="row">
+            <div class="col-3 align-middle p-3 ms-auto">
+                <input type="text" class="form-control" placeholder="search comment" (keyup)="onSearch($event)">
+            </div>
+        </div>
+
+        <form [formGroup]="commentForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+                <div class="col-6">
+                    <label>Name</label>
+                    <input type="text" formControlName="name" class="form-control">
+                    <small class="text-danger"
+                        *ngIf="commentForm.get('name')?.touched && commentForm.get('name')?.invalid"> Name is required
+                    </small>
+
+                </div>
+                <div class="col-6">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" class="form-control">
+                    <small class="text-danger"
+                        *ngIf="commentForm.get('email')?.touched && commentForm.get('email')?.invalid"> Email is
+                        required
+                    </small>
+
+                </div>
+                <div class="col-6">
+                    <label>Body</label>
+                    <input type="text" formControlName="body" class="form-control">
+                    <small class="text-danger"
+                        *ngIf="commentForm.get('body')?.touched && commentForm.get('body')?.invalid"> Body is required
+                    </small>
+
+                </div>
+                <div class="col-6 text-center p-3">
+                    <button class="btn btn-primary p-2"> {{ selectedId == 0 ? 'Save Comments' : 'Update Comments' }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="card m-4 g-4 p-4 shadow-lg text-center">
+
+        <table class="table table-responsive table-bordered p-3">
+
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th> PostId </th>
+                    <th> Id </th>
+                    <th> Name</th>
+                    <th> Email </th>
+                    <th> Body </th>
+                    <th> Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let com of paginatedData">
+                    <td> {{ com.postId }} </td>
+                    <td> {{ com.id }} </td>
+                    <td> {{ com.name }} </td>
+                    <td> {{ com.email }} </td>
+                    <td> {{ com.body }} </td>
+                    <td>
+                        <button class="btn btn-warning" (click)="onEdit(com)"> Edit </button>
+                        <button class="btn btn-danger" (click)="onDelete(com.id)"> Delete </button>
+                    </td>
+                </tr>
+            </tbody>
+
+
+        </table>
+
+        <!-- pagination -->
+
+        <div class="row">
+            <div class="col-6">
+                <button class="btn btn-primary" (click)="previousPage()"> Previous </button>
+                Page 1 of {{ totalPages() }}
+                <button class="btn btn-primary" (click)="nextPage()"> Next </button>
+
+            </div>
+        </div>
+    </div>
+
+</div>
